@@ -1,0 +1,25 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Portátil Ultraligero",
+      "description": "Portátil de 14 pulgadas con procesador i7 y 16GB de RAM.",
+      "price": 1250.99,
+      "stock": 15
+    },
+    {
+      "id": 2,
+      "name": "Monitor Curvo 27\"",
+      "description": "Monitor QHD 144Hz ideal para gaming y productividad.",
+      "price": 399.50,
+      "stock": 45
+    },
+    {
+      "id": 3,
+      "name": "Teclado Mecánico RGB",
+      "description": "Teclado con switches Cherry MX Red y retroiluminación.",
+      "price": 119.90,
+      "stock": 80
+    }
+  ]
+}
