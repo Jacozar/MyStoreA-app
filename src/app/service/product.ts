@@ -1,10 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Product} from '../models/products';
+import { Observable } from 'rxjs'; 
+
 
 @Injectable({
   providedIn: 'root',
 })
-export class Product {
+export class ProductService {
   apiUrl = 'http://localhost:3000/products'
 
   constructor(
@@ -12,24 +15,23 @@ export class Product {
   ) {}
 
   getListProducts():Observable<Product[]>{
-
+    return this.http.get<Product[]>(this.apiUrl);
   }
 
-  getProductById() {
-
+  getProductById(id: number):Observable<Product>{
+    return this.http.get<Product>(`${this.apiUrl}/${id}`);
   }
 
 
-  deleteProductbyId() {
-
+  deleteProductbyId(id: number): Observable<Product> {
+    return this.http.delete<Product>(`${this.apiUrl}/${id}`);
   }
 
-  createProduct() {
-
+  createProduct(newProduct: Product) {
+    return this.http.post<Product>(this.apiUrl, newProduct);
   }
 
-  updateProduct() {
-
+  updateProduct(id: number, product: Product) {
+    return this.http.put<Product>(`${this.apiUrl}/${id}`, product);
   }
-
 }
