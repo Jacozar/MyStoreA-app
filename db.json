@@ -13,6 +13,55 @@
       "description": "Monitor QHD 144Hz ideal para gaming y productividad.",
       "price": 399.5,
       "stock": 45
+    },
+    {
+      "id": 3,
+      "name": "Teclado Mecánico RGB",
+      "description": "Teclado con switches Cherry MX Red y retroiluminación.",
+      "price": 119.9,
+      "stock": 80
+    },
+    {
+      "id": 4,
+      "name": "Mouse Gamer Inalámbrico",
+      "description": "Mouse con sensor de 16000 DPI y batería de larga duración.",
+      "price": 79.99,
+      "stock": 120
+    },
+    {
+      "id": 5,
+      "name": "Auriculares Bluetooth Premium",
+      "description": "Auriculares con cancelación de ruido activa y 30h de batería.",
+      "price": 249,
+      "stock": 35
+    },
+    {
+      "id": 6,
+      "name": "Webcam Full HD 1080p",
+      "description": "Webcam profesional con micrófono integrado y enfoque automático.",
+      "price": 89.95,
+      "stock": 60
+    },
+    {
+      "name": "Portátil Ultraligerooooo",
+      "description": "Portátil de 14 pulgadas con procesador i7 y 16GB de RAM.",
+      "price": 1250.99,
+      "stock": 15,
+      "id": 7
+    },
+    {
+      "id": 10,
+      "name": "Soporte Ajustable para Portátil",
+      "description": "Soporte ergonómico con ángulo y altura regulables.",
+      "price": 34.9,
+      "stock": 75
+    },
+    {
+      "name": "Portátil Ultraligero",
+      "description": "Portátil de 14 pulgadas con procesador i7 y 16GB de RAM.",
+      "price": 1250.99,
+      "stock": 15,
+      "id": 11
     }
   ]
 }

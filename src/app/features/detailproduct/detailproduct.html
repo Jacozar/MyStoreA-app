@@ -1,15 +1,15 @@
 <h2>Detalle del Producto</h2>
 
-@if (productStore.loading()()) {
+@if (productStore.loading()) {
   <p>Cargando producto ...</p>
 }
 
-@if (productStore.error()()) {
-  <p style="color: red;">{{ productStore.error()() }}</p>
+@if (productStore.error()) {
+  <p style="color: red;">{{ productStore.error() }}</p>
   <button routerLink="/">Volver al listado</button>
 }
 
-@if (productStore.product()(); as product) {
+@if (productStore.product(); as product) {
   <div>
     <p><strong>ID:</strong> {{ product.id }}</p>
     <p><strong>Nombre:</strong> {{ product.name }}</p>

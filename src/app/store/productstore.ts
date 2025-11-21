@@ -24,12 +24,18 @@ export class ProductStore {
   private loadingSignal = signal<boolean>(false);
   private errorSignal = signal<string | null>(null);
 
-  public products = computed(() => this.productsSignal);
-
-  /** Computed signal de solo lectura para acceder al producto individual */
-  public product = computed(() => this.productSignal);
-  public loading = computed(() => this.loadingSignal);
-  public error = computed(() => this.errorSignal);
+  // Signals públicos de solo lectura - Exponer directamente sin computed innecesario
+  /** Signal de solo lectura para acceder a la lista de productos */
+  public readonly products = this.productsSignal.asReadonly();
+  
+  /** Signal de solo lectura para acceder al producto individual */
+  public readonly product = this.productSignal.asReadonly();
+  
+  /** Signal de solo lectura para verificar el estado de carga */
+  public readonly loading = this.loadingSignal.asReadonly();
+  
+  /** Signal de solo lectura para acceder a mensajes de error */
+  public readonly error = this.errorSignal.asReadonly();
 
   /**
    * Carga la lista de productos desde el servicio.
@@ -41,7 +47,7 @@ export class ProductStore {
     this.errorSignal.set(null);
 
     // Verificar si los productos ya fueron cargados (evitar peticiones duplicadas a la API)
-    if (this.productsSignal.length === 0) {
+    if (this.productsSignal().length === 0) {
       this.productService.getAllProduct().subscribe({
         next: (products) => {
           this.productsSignal.set(products);

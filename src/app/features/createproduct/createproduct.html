@@ -1,1 +1,85 @@
-<p>createproduct works!</p>
+<h2>Crear Nuevo Producto</h2>
+
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+
+    <!-- Campo: Nombre -->
+    <div class="form-group">
+        <label for="name">Nombre del Producto *</label>
+        <input type="text" id="name" formControlName="name" placeholder="Ej: Portátil Ultraligero" />
+        @if (productForm.get('name')?.invalid && productForm.get('name')?.touched) {
+        <span class="error">
+            @if (productForm.get('name')?.hasError('required')) {
+            Este campo es obligatorio
+            } @else if (productForm.get('name')?.hasError('minlength')) {
+            Mínimo 3 caracteres
+            } @else if (productForm.get('name')?.hasError('maxlength')) {
+            Máximo 100 caracteres
+            }
+        </span>
+        }
+    </div>
+
+    <!-- Campo: Descripción -->
+    <div class="form-group">
+        <label for="description">Descripción *</label>
+        <textarea id="description" formControlName="description" rows="4"
+            placeholder="Describe las características del producto..."></textarea>
+        @if (productForm.get('description')?.invalid && productForm.get('description')?.touched) {
+        <span class="error">
+            @if (productForm.get('description')?.hasError('required')) {
+            Este campo es obligatorio
+            } @else if (productForm.get('description')?.hasError('minlength')) {
+            Mínimo 10 caracteres
+            } @else if (productForm.get('description')?.hasError('maxlength')) {
+            Máximo 500 caracteres
+            }
+        </span>
+        }
+    </div>
+
+    <!-- Campo: Precio -->
+    <div class="form-group">
+        <label for="price">Precio (€) *</label>
+        <input type="number" id="price" formControlName="price" step="0.01" min="0" placeholder="0.00" />
+        @if (productForm.get('price')?.invalid && productForm.get('price')?.touched) {
+        <span class="error">
+            @if (productForm.get('price')?.hasError('required')) {
+            Este campo es obligatorio
+            } @else if (productForm.get('price')?.hasError('min')) {
+            El valor mínimo es 0.01
+            }
+        </span>
+        }
+    </div>
+
+    <!-- Campo: Stock -->
+    <div class="form-group">
+        <label for="stock">Stock (unidades) *</label>
+        <input type="number" id="stock" formControlName="stock" min="0" placeholder="0" />
+        @if (productForm.get('stock')?.invalid && productForm.get('stock')?.touched) {
+        <span class="error">
+            @if (productForm.get('stock')?.hasError('required')) {
+            Este campo es obligatorio
+            } @else if (productForm.get('stock')?.hasError('min')) {
+            El valor mínimo es 0
+            } @else if (productForm.get('stock')?.hasError('pattern')) {
+            Debe ser un número entero
+            }
+        </span>
+        }
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="form-actions">
+        <button type="submit" [disabled]="productStore.loading()">Crear Producto</button>
+        <button type="button" [routerLink]="['/']" [disabled]="productStore.loading()">Cancelar</button>
+    </div>
+
+    <!-- Mensaje de error general -->
+    @if (productStore.error()) {
+    <div class="error-message">
+        {{ productStore.error() }}
+    </div>
+    }
+
+</form>
