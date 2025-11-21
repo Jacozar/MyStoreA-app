@@ -20,7 +20,7 @@ export class ProductStore {
   private productsSignal = signal<Product[]>([]);
 
   /** Signal que almacena un producto individual seleccionado */
-  private productSignal = signal<Product | null>(null);
+  private productSignal = signal<Product | null | undefined>(null);
   private loadingSignal = signal<boolean>(false);
   private errorSignal = signal<string | null>(null);
 
@@ -41,7 +41,7 @@ export class ProductStore {
     this.errorSignal.set(null);
 
     // Verificar si los productos ya fueron cargados (evitar peticiones duplicadas a la API)
-    if (this.products() === null) {
+    if (this.productsSignal.length === 0) {
       this.productService.getAllProduct().subscribe({
         next: (products) => {
           this.productsSignal.set(products);
@@ -67,8 +67,8 @@ export class ProductStore {
     this.loadingSignal.set(true);
     this.errorSignal.set(null);
 
-    // Verificar si no hay un producto cargado actualmente
-    if (this.productSignal === null) {
+    // Verificar ya hay productos en en el store signal
+    if (this.productsSignal.length === 0) {
       this.productService.getProductById(id).subscribe({
         // Caso exitoso: guardar el producto y desactivar loading
         next: (product) => {
@@ -82,6 +82,12 @@ export class ProductStore {
           console.error("Error cargando detalle de producto", err);
         }
       })
+    } else {
+      const p = this.productsSignal().find(p => p.id===id);
+      if(p !== undefined && p!==null) {
+        this.productSignal.set(p);
+        this.loadingSignal.set(false);
+      }
     }
   }
 

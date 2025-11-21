@@ -1,1 +1,25 @@
-<p>detailproduct works!</p>
+<h2>Detalle del Producto</h2>
+
+@if (productStore.loading()()) {
+  <p>Cargando producto ...</p>
+}
+
+@if (productStore.error()()) {
+  <p style="color: red;">{{ productStore.error()() }}</p>
+}
+
+@if (productStore.product()(); as product) {
+  <div>
+    <p><strong>ID:</strong> {{ product.id }}</p>
+    <p><strong>Nombre:</strong> {{ product.name }}</p>
+    <p><strong>Precio:</strong> {{ product.price }}</p>
+    <p><strong>Stock:</strong> {{ product.stock }}</p>
+    @if (product.description) {
+      <p><strong>Descripción:</strong> {{ product.description }}</p>
+    }
+    <button routerLink="/">Volver al listado</button>
+    <button (click)="productDelete(product.id)">Eliminar</button>
+  </div>
+} @else {
+  <p>No se encontró el producto</p>
+}

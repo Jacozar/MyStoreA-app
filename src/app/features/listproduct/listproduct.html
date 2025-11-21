@@ -1,1 +1,38 @@
-<p>listproduct works!</p>
+<h1>Catálogo de productos</h1>
+@if (productStore.loading()()) {
+    <div>Cargando catálogo de productos...</div>
+}
+@if (productStore.error()()) {
+    <div style="color: red">{{productStore.error()()}}</div>
+}
+
+@if (productStore.products()().length===0) {
+    <div>El catálago está vacío</div>
+}
+<br>
+<table>
+    <thead>
+        <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>price</th>
+            <th>stock</th>
+            <th></th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (product of productStore.products()(); track product.id) {
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.price }}</td>
+                <td>{{ product.stock }}</td>
+                <td><button (click)="productDelete(product.id)">Eliminar</button></td>
+                <td><button [routerLink]="['/detail', product.id]">Ver detalle</button></td>
+                <td><button>Editar</button></td>
+            </tr>
+        }
+    </tbody>
+</table>
