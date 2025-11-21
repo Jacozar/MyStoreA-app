@@ -61,6 +61,7 @@ export class ProductStore {
         }
       });
     }
+    this.loadingSignal.set(false); // Importante no olvidar donde situarlo
   }
 
   /**
@@ -89,6 +90,8 @@ export class ProductStore {
         next: (product) => {
           this.productSignal.set(product);
           this.loadingSignal.set(false);
+          this.errorSignal.set(null);
+
         },
         // Caso de error: guardar mensaje de error y desactivar loading
         error: (err) => {

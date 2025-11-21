@@ -19,6 +19,7 @@
       <p><strong>Descripción:</strong> {{ product.description }}</p>
     }
     <button routerLink="/">Volver al listado</button>
+    <button [routerLink]="['/update',product.id]">Editar</button>
     <button (click)="productDelete(product.id)">Eliminar</button>
   </div>
 } @else {
