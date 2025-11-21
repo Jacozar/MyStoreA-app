@@ -25,7 +25,7 @@ export class Productservices {
     return this.http.delete<Product>(`${this.baseUrl}/${id}`);
   }
 
-  createProduc(newProduct: Product): Observable<Product> {
+  createProduct(newProduct: Product): Observable<Product> {
     return this.http.post<Product>(this.baseUrl, newProduct)
   }
 
