@@ -26,7 +26,5 @@ export class Detailproduct implements OnInit {
   async productDelete(id: number) {
     await this.productStore.deleteProduct(id);
     this.router.navigate(['/']);
-
   }
-
 }

@@ -6,6 +6,7 @@
 
 @if (productStore.error()()) {
   <p style="color: red;">{{ productStore.error()() }}</p>
+  <button routerLink="/">Volver al listado</button>
 }
 
 @if (productStore.product()(); as product) {
@@ -21,5 +22,5 @@
     <button (click)="productDelete(product.id)">Eliminar</button>
   </div>
 } @else {
-  <p>No se encontró el producto</p>
+  <p style="color: red;">No se encontró el producto</p>
 }

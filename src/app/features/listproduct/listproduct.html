@@ -5,7 +5,7 @@
 @if (productStore.error()()) {
     <div style="color: red">{{productStore.error()()}}</div>
 }
-
+<button>Añadir Producto</button>
 @if (productStore.products()().length===0) {
     <div>El catálago está vacío</div>
 }
