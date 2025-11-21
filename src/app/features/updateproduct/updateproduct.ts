@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, effect, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ProductStore } from '../../store/productstore';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -18,7 +18,20 @@ export class Updateproduct implements OnInit {
     public productStore: ProductStore,
     private router: Router,
     private activatedRoute: ActivatedRoute
-  ) { }
+  ) {
+    // Usar effect para reaccionar cuando el producto se cargue
+    effect(() => {
+      const product = this.productStore.product();
+      if (product && this.productForm) {
+        this.productForm.patchValue({
+          name: product.name,
+          description: product.description,
+          price: product.price,
+          stock: product.stock
+        });
+      }
+    });
+  }
 
   ngOnInit(): void {
     this.initForm();
@@ -26,19 +39,8 @@ export class Updateproduct implements OnInit {
     // Obtener el ID del producto de la ruta
     this.productId = Number(this.activatedRoute.snapshot.paramMap.get('id'));
     
-    // Cargar el producto del store
+    // Cargar el producto del store (esto actualizará el signal y disparará el effect)
     this.productStore.loadProductSelected(this.productId);
-    
-    // Esperar a que el producto se cargue y luego rellenar el formulario
-    const product = this.productStore.product();
-    if (product) {
-      this.productForm.patchValue({
-        name: product.name,
-        description: product.description,
-        price: product.price,
-        stock: product.stock
-      });
-    }
   }
 
   /**

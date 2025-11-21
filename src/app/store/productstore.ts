@@ -64,17 +64,26 @@ export class ProductStore {
   }
 
   /**
-   * Carga un producto específico por su ID desde el servicio.
-   * Actualiza el signal de producto individual con los datos obtenidos.
+   * Carga un producto específico por su ID.
+   * Primero busca en el store local, si no existe hace petición al servidor.
    * 
    * @param id - Identificador único del producto a cargar
    */
   loadProductSelected(id: number): void {
-    this.loadingSignal.set(true);
-    this.errorSignal.set(null);
+    // Primero intentar encontrar el producto en el store local
+    const productInStore = this.productsSignal().find(p => p.id === id);
+    
+    if (productInStore) {
+      // Si el producto ya está en el store, usarlo directamente (sin loading ni petición HTTP)
+      this.productSignal.set(productInStore);
+      this.loadingSignal.set(false);
+      this.errorSignal.set(null);
 
-    // Verificar ya hay productos en en el store signal
-    if (this.productsSignal.length === 0) {
+    } else {
+      // Si no está en el store, hacer petición al servidor
+      this.loadingSignal.set(true);
+      this.errorSignal.set(null);
+      
       this.productService.getProductById(id).subscribe({
         // Caso exitoso: guardar el producto y desactivar loading
         next: (product) => {
@@ -87,13 +96,7 @@ export class ProductStore {
           this.loadingSignal.set(false);
           console.error("Error cargando detalle de producto", err);
         }
-      })
-    } else {
-      const p = this.productsSignal().find(p => p.id===id);
-      if(p !== undefined && p!==null) {
-        this.productSignal.set(p);
-        this.loadingSignal.set(false);
-      }
+      });
     }
   }
 
@@ -139,9 +142,13 @@ export class ProductStore {
 
      
       this.productService.createProduct(newProduct).subscribe({
-        // Caso exitoso: el producto fue creado correctamente del servidor
-        next: () => {
+        // Caso exitoso: el producto fue creado correctamente en el servidor
+        next: (createdProduct) => {
           this.loadingSignal.set(false);
+          
+          // Agregar el nuevo producto al array local
+          this.productsSignal.update(products => [...products, createdProduct]);
+          
           // Resolver la promesa con true indicando éxito
           resolve(true);
         },
@@ -166,13 +173,24 @@ export class ProductStore {
 
      
       this.productService.updateProduct(id, newProduct).subscribe({
-        // Caso exitoso: el producto fue creado correctamente del servidor
-        next: () => {
+        // Caso exitoso: el producto fue actualizado correctamente en el servidor
+        next: (updatedProduct) => {
           this.loadingSignal.set(false);
+          
+          // Actualizar el producto en el array local de productos
+          this.productsSignal.update(products => 
+            products.map(p => p.id === id ? updatedProduct : p)
+          );
+          
+          // Si es el producto actualmente seleccionado, actualizarlo también
+          if (this.productSignal()?.id === id) {
+            this.productSignal.set(updatedProduct);
+          }
+          
           // Resolver la promesa con true indicando éxito
           resolve(true);
         },
-        // Caso de error: ocurrió un problema al crear el producto
+        // Caso de error: ocurrió un problema al actualizar el producto
         error: (err) => {
           this.loadingSignal.set(false);
           this.errorSignal.set("Error actualizando producto");
