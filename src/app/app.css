@@ -1,0 +1,7 @@
+/* Estilos para enlaces activos en la navegación */
+nav a.active {
+  font-weight: bold;
+  color: #0056b3;
+  border-bottom: 3px solid #007bff;
+  background-color: #e7f3ff;
+}

@@ -20,7 +20,7 @@ export class ProductStore {
   private productsSignal = signal<Product[]>([]);
 
   /** Signal que almacena un producto individual seleccionado */
-  private productSignal = signal<Product | null | undefined>(null);
+  private productSignal = signal<Product | null >(null);
   private loadingSignal = signal<boolean>(false);
   
   /** Signal que almacena mensajes de error */
@@ -111,6 +111,8 @@ export class ProductStore {
    * @param id - Identificador único del producto a eliminar
    */
   deleteProduct(id: number){
+    
+      
       this.loadingSignal.set(true);
       this.errorSignal.set(null);
 
@@ -140,6 +142,7 @@ export class ProductStore {
    * @param newProduct - Objeto del producto a crear (el ID será asignado por el servidor)
    */
   createProduct(newProduct: Product){
+   
       this.loadingSignal.set(true);
       this.errorSignal.set(null);
      

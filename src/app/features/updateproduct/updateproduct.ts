@@ -35,10 +35,10 @@ export class Updateproduct implements OnInit {
 
   ngOnInit(): void {
     this.initForm();
-    
+
     // Obtener el ID del producto de la ruta
     this.productId = Number(this.activatedRoute.snapshot.paramMap.get('id'));
-    
+
     // Cargar el producto del store (esto actualizará el signal y disparará el effect)
     this.productStore.loadProductSelected(this.productId);
   }
@@ -73,17 +73,19 @@ export class Updateproduct implements OnInit {
   /**
    * Maneja el envío del formulario
    */
-  onSubmit(){
+  onSubmit() {
     if (this.productForm.invalid) {
       this.productForm.markAllAsTouched();
       return;
     }
 
     try {
-      // Actualizar el producto con el ID actual
-      this.productStore.updateProduct(this.productId, this.productForm.value);
-      // Solo navegar si fue exitoso
-      this.router.navigate(['/']);
+      if (confirm("¿Estás seguro de que deseas actualizar este producto?")) {
+        // Actualizar el producto con el ID actual
+        this.productStore.updateProduct(this.productId, this.productForm.value);
+        // Solo navegar si fue exitoso
+        this.router.navigate(['/']);
+      }
     } catch (error) {
       // El error ya fue capturado y guardado en errorSignal del store
       // No necesitamos hacer nada más aquí

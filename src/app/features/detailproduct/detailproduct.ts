@@ -24,7 +24,9 @@ export class Detailproduct implements OnInit {
   }
 
   productDelete(id: number) {
-    this.productStore.deleteProduct(id);
-    this.router.navigate(['/']);
+    if (confirm("¿Estás seguro de que deseas eliminar este producto?")) {
+      this.productStore.deleteProduct(id);
+      this.router.navigate(['/']);
+    }
   }
 }

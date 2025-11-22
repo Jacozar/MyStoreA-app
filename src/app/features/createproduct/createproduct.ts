@@ -59,9 +59,11 @@ export class Createproduct implements OnInit {
     }
     
     try {
-      this.productStore.createProduct(this.productForm.value);
-      // Solo navegar si fue exitoso
-      this.router.navigate(['/']);
+      if (confirm("¿Estás seguro de que deseas crear este producto?")) {
+        this.productStore.createProduct(this.productForm.value);
+        // Solo navegar si fue exitoso
+        this.router.navigate(['/']);
+      }
     } catch (error) {
       // El error ya fue capturado y guardado en errorSignal del store
       // No necesitamos hacer nada más aquí

@@ -6,6 +6,118 @@
       "description": "Portátil de 14 pulgadas con procesador i7 y 16GB de RAM.",
       "price": 1250.99,
       "stock": 15
+    },
+    {
+      "id": 2,
+      "name": "Mouse Inalámbrico",
+      "description": "Mouse ergonómico con sensor óptico de alta precisión.",
+      "price": 29.99,
+      "stock": 50
+    },
+    {
+      "id": 3,
+      "name": "Teclado Mecánico RGB",
+      "description": "Teclado gaming con switches mecánicos y retroiluminación RGB.",
+      "price": 89.99,
+      "stock": 30
+    },
+    {
+      "id": 4,
+      "name": "Monitor 27 pulgadas",
+      "description": "Monitor Full HD con panel IPS y frecuencia de 75Hz.",
+      "price": 299.99,
+      "stock": 20
+    },
+    {
+      "name": "Auriculares Bluetooth",
+      "description": "Auriculares inalámbricos con cancelación activa de ruido.",
+      "price": 149.99,
+      "stock": 40,
+      "id": 5
+    },
+    {
+      "id": 8,
+      "name": "SSD 1TB NVMe",
+      "description": "Unidad de estado sólido de alta velocidad para PC.",
+      "price": 129.99,
+      "stock": 18
+    },
+    {
+      "name": "Tarjeta Gráfica RTX 3060",
+      "description": "GPU de 12GB GDDR6 para gaming y diseño gráfico.",
+      "price": 399.99,
+      "stock": 10,
+      "id": 9
+    },
+    {
+      "id": 10,
+      "name": "Memoria RAM 16GB DDR4",
+      "description": "Kit de 2 módulos de 8GB a 3200MHz.",
+      "price": 69.99,
+      "stock": 45
+    },
+    {
+      "id": 11,
+      "name": "Router WiFi 6",
+      "description": "Router de doble banda con tecnología WiFi 6 y 4 antenas.",
+      "price": 119.99,
+      "stock": 22
+    },
+    {
+      "id": 12,
+      "name": "Hub USB-C 7 en 1",
+      "description": "Adaptador multipuerto con HDMI, USB 3.0 y lector de tarjetas.",
+      "price": 39.99,
+      "stock": 60
+    },
+    {
+      "name": "Micrófono de Condensador",
+      "description": "Micrófono USB para streaming y podcasting.",
+      "price": 89.99,
+      "stock": 2,
+      "id": 13
+    },
+    {
+      "id": 14,
+      "name": "Silla Gaming Ergonómica",
+      "description": "Silla ajustable con soporte lumbar y reposabrazos 4D.",
+      "price": 249.99,
+      "stock": 12
+    },
+    {
+      "id": 15,
+      "name": "Base Refrigeradora para Portátil",
+      "description": "Base con 5 ventiladores silenciosos y luces LED.",
+      "price": 34.99,
+      "stock": 33
+    },
+    {
+      "id": 17,
+      "name": "Alfombrilla Gaming XXL",
+      "description": "Alfombrilla extendida antideslizante de 90x40cm.",
+      "price": 24.99,
+      "stock": 55
+    },
+    {
+      "id": 18,
+      "name": "Fuente de Alimentación 750W",
+      "description": "PSU modular con certificación 80 Plus Gold.",
+      "price": 109.99,
+      "stock": 16
+    },
+    {
+      "id": 19,
+      "name": "Tablet 10 pulgadas",
+      "description": "Tablet Android con 128GB de almacenamiento y stylus incluido.",
+      "price": 279.99,
+      "stock": 24
+    },
+    {
+      "id": 20,
+      "name": "Impresora Multifunción",
+      "description": "Impresora a color con escáner y WiFi integrado.",
+      "price": 189.99,
+      "stock": 14
     }
   ]
 }

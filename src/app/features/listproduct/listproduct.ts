@@ -21,7 +21,9 @@ export class Listproduct implements OnInit {
   }
 
   productDelete(id: number) {
-   this.productStore.deleteProduct(id);
+    if (confirm("¿Estás seguro de que deseas eliminar este producto?")) {
+      this.productStore.deleteProduct(id);
+    }
   }
 
 }
