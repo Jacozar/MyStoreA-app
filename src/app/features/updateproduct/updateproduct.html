@@ -47,6 +47,8 @@
             Este campo es obligatorio
             } @else if (productForm.get('price')?.hasError('min')) {
             El valor mínimo es 0.01
+            } @else if (productForm.get('price')?.hasError('pattern')) {
+            Debe ser un número válido con hasta dos decimales
             }
         </span>
         }

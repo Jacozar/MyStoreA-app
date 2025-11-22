@@ -155,7 +155,7 @@ export class ProductStore {
       next: (createdProduct) => {
         this.loadingSignal.set(false);
 
-        // Agregar el producto con su ID real al estado local
+        // Agregar el producto con su ID real al estado local CLAVE COMO LO HACE
         this.productsSignal.update(products => [...products, createdProduct]);
       },
       // Caso de error: ocurrió un problema al crear el producto
@@ -191,7 +191,7 @@ export class ProductStore {
 
         // Actualizar el producto en el array local (reemplazar el anterior)
         this.productsSignal.update(products =>
-          products.map(p => p.id === id ? updatedProduct : p)
+          products.map(p => p.id === id ? updatedProduct : p) // CLAVE COMO LO HACE
         );
 
         // Si este producto es el seleccionado actualmente, actualizarlo también

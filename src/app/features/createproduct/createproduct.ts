@@ -52,21 +52,16 @@ export class Createproduct implements OnInit {
   /**
    * Maneja el envío del formulario
    */
-  onSubmit(){
+  onSubmit() {
     if (this.productForm.invalid) {
       this.productForm.markAllAsTouched();
       return;
     }
-    
-    try {
-      if (confirm("¿Estás seguro de que deseas crear este producto?")) {
-        this.productStore.createProduct(this.productForm.value);
-        // Solo navegar si fue exitoso
-        this.router.navigate(['/']);
-      }
-    } catch (error) {
-      // El error ya fue capturado y guardado en errorSignal del store
-      // No necesitamos hacer nada más aquí
+
+    if (confirm("¿Estás seguro de que deseas crear este producto?")) {
+      this.productStore.createProduct(this.productForm.value);
+      // Solo navegar si fue exitoso
+      this.router.navigate(['/']);
     }
   }
 }

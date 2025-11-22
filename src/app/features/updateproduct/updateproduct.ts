@@ -20,7 +20,7 @@ export class Updateproduct implements OnInit {
     private activatedRoute: ActivatedRoute
   ) {
     // Usar effect para reaccionar cuando el producto se cargue
-    effect(() => {
+/*     effect(() => {
       const product = this.productStore.product();
       if (product && this.productForm) {
         this.productForm.patchValue({
@@ -30,17 +30,20 @@ export class Updateproduct implements OnInit {
           stock: product.stock
         });
       }
-    });
+    }); */
   }
 
   ngOnInit(): void {
-    this.initForm();
+
 
     // Obtener el ID del producto de la ruta
     this.productId = Number(this.activatedRoute.snapshot.paramMap.get('id'));
 
     // Cargar el producto del store (esto actualizará el signal y disparará el effect)
     this.productStore.loadProductSelected(this.productId);
+
+    this.initForm();
+
   }
 
   /**
@@ -48,21 +51,22 @@ export class Updateproduct implements OnInit {
    */
   private initForm(): void {
     this.productForm = new FormGroup({
-      name: new FormControl('', [
+      name: new FormControl(this.productStore.product()?.name, [
         Validators.required,
         Validators.minLength(3),
         Validators.maxLength(100)
       ]),
-      description: new FormControl('', [
+      description: new FormControl(this.productStore.product()?.description, [
         Validators.required,
         Validators.minLength(10),
         Validators.maxLength(500)
       ]),
-      price: new FormControl(0, [
+      price: new FormControl(this.productStore.product()?.price, [
         Validators.required,
-        Validators.min(0.01)
+        Validators.min(0.01),
+        Validators.pattern(/^\d+(\.\d{1,2})?$/)
       ]),
-      stock: new FormControl(0, [
+      stock: new FormControl(this.productStore.product()?.stock, [
         Validators.required,
         Validators.min(0),
         Validators.pattern(/^\d+$/)
