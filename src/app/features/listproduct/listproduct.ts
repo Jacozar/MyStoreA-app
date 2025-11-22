@@ -20,8 +20,8 @@ export class Listproduct implements OnInit {
     this.productStore.loadProducts();
   }
 
-  async productDelete(id: number) {
-    await this.productStore.deleteProduct(id);
+  productDelete(id: number) {
+   this.productStore.deleteProduct(id);
   }
 
 }

@@ -73,7 +73,7 @@ export class Updateproduct implements OnInit {
   /**
    * Maneja el envío del formulario
    */
-  async onSubmit(): Promise<void> {
+  onSubmit(){
     if (this.productForm.invalid) {
       this.productForm.markAllAsTouched();
       return;
@@ -81,7 +81,7 @@ export class Updateproduct implements OnInit {
 
     try {
       // Actualizar el producto con el ID actual
-      await this.productStore.updateProduct(this.productId, this.productForm.value);
+      this.productStore.updateProduct(this.productId, this.productForm.value);
       // Solo navegar si fue exitoso
       this.router.navigate(['/']);
     } catch (error) {
@@ -89,6 +89,5 @@ export class Updateproduct implements OnInit {
       // No necesitamos hacer nada más aquí
     }
   }
-
 
 }

@@ -6,27 +6,6 @@
       "description": "Portátil de 14 pulgadas con procesador i7 y 16GB de RAM.",
       "price": 1250.99,
       "stock": 15
-    },
-    {
-      "id": 2,
-      "name": "Monitor Curvo 27\"",
-      "description": "Monitor QHD 144Hz ideal para gaming y productividad.",
-      "price": 399.5,
-      "stock": 45
-    },
-    {
-      "id": 3,
-      "name": "Teclado Mecánico RGB",
-      "description": "Teclado con switches Cherry MX Red y retroiluminación.",
-      "price": 119.9,
-      "stock": 80
-    },
-    {
-      "name": "Mouse Gamer Inalámbrico",
-      "description": "Mouse con sensor de 16000 DPI y batería de larga duración.",
-      "price": 79.99,
-      "stock": 122,
-      "id": 4
     }
   ]
 }

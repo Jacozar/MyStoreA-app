@@ -23,8 +23,8 @@ export class Detailproduct implements OnInit {
     this.productStore.loadProductSelected(id);
   }
 
-  async productDelete(id: number) {
-    await this.productStore.deleteProduct(id);
+  productDelete(id: number) {
+    this.productStore.deleteProduct(id);
     this.router.navigate(['/']);
   }
 }

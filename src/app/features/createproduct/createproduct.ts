@@ -52,14 +52,14 @@ export class Createproduct implements OnInit {
   /**
    * Maneja el envío del formulario
    */
-  async onSubmit(): Promise<void> {
+  onSubmit(){
     if (this.productForm.invalid) {
       this.productForm.markAllAsTouched();
       return;
     }
     
     try {
-      await this.productStore.createProduct(this.productForm.value);
+      this.productStore.createProduct(this.productForm.value);
       // Solo navegar si fue exitoso
       this.router.navigate(['/']);
     } catch (error) {
