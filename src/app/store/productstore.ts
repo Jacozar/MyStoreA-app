@@ -20,9 +20,9 @@ export class ProductStore {
   private productsSignal = signal<Product[]>([]);
 
   /** Signal que almacena un producto individual seleccionado */
-  private productSignal = signal<Product | null >(null);
+  private productSignal = signal<Product | null>(null);
   private loadingSignal = signal<boolean>(false);
-  
+
   /** Signal que almacena mensajes de error */
   private errorSignal = signal<string | null>(null);
 
@@ -73,7 +73,7 @@ export class ProductStore {
   loadProductSelected(id: number): void {
     // Intentar encontrar el producto en el store local (cache)
     const productInStore = this.productsSignal().find(p => p.id === id);
-    
+
     if (productInStore) {
       // Producto encontrado en cache - carga instantánea sin HTTP
       this.productSignal.set(productInStore);
@@ -84,7 +84,7 @@ export class ProductStore {
       // Producto no encontrado - hacer petición al servidor
       this.loadingSignal.set(true);
       this.errorSignal.set(null);
-      
+
       this.productService.getProductById(id).subscribe({
         next: (product) => {
           this.productSignal.set(product);
@@ -110,12 +110,14 @@ export class ProductStore {
    * 
    * @param id - Identificador único del producto a eliminar
    */
-  deleteProduct(id: number){
-    
-      
-      this.loadingSignal.set(true);
-      this.errorSignal.set(null);
+  deleteProduct(id: number) {
 
+    this.loadingSignal.set(true);
+    this.errorSignal.set(null);
+
+    const productSelectedInStore = this.productsSignal().filter(p => p.id === id);
+
+    if (productSelectedInStore) {
       this.productService.deleteProduct(id).subscribe({
         next: () => {
           this.loadingSignal.set(false);
@@ -128,8 +130,11 @@ export class ProductStore {
           console.error("Error borrando datos: ", err);
         }
       })
+    } else {
+      this.errorSignal.set("El producto no existe");
+      this.loadingSignal.set(false);
     }
-
+  }
 
   /**
    * Crea un nuevo producto en el servidor y actualiza el estado local.
@@ -141,25 +146,25 @@ export class ProductStore {
    * 
    * @param newProduct - Objeto del producto a crear (el ID será asignado por el servidor)
    */
-  createProduct(newProduct: Product){
-   
-      this.loadingSignal.set(true);
-      this.errorSignal.set(null);
-     
-      this.productService.createProduct(newProduct).subscribe({
-        next: (createdProduct) => {
-          this.loadingSignal.set(false);
-          
-          // Agregar el producto con su ID real al estado local
-          this.productsSignal.update(products => [...products, createdProduct]);
-        },
-        // Caso de error: ocurrió un problema al crear el producto
-        error: (err) => {
-          this.loadingSignal.set(false);
-          this.errorSignal.set("Error creando producto");
-          console.error("Error creando producto: ", err);
-        }
-      })
+  createProduct(newProduct: Product) {
+
+    this.loadingSignal.set(true);
+    this.errorSignal.set(null);
+
+    this.productService.createProduct(newProduct).subscribe({
+      next: (createdProduct) => {
+        this.loadingSignal.set(false);
+
+        // Agregar el producto con su ID real al estado local
+        this.productsSignal.update(products => [...products, createdProduct]);
+      },
+      // Caso de error: ocurrió un problema al crear el producto
+      error: (err) => {
+        this.loadingSignal.set(false);
+        this.errorSignal.set("Error creando producto");
+        console.error("Error creando producto: ", err);
+      }
+    })
   }
 
 
@@ -176,31 +181,31 @@ export class ProductStore {
    * @param id - Identificador del producto a actualizar
    * @param newProduct - Datos actualizados del producto
    */
-  updateProduct(id: number, newProduct: Product){
-      this.loadingSignal.set(true);
-      this.errorSignal.set(null);
+  updateProduct(id: number, newProduct: Product) {
+    this.loadingSignal.set(true);
+    this.errorSignal.set(null);
 
-      this.productService.updateProduct(id, newProduct).subscribe({
-        next: (updatedProduct) => {
-          this.loadingSignal.set(false);
-          
-          // Actualizar el producto en el array local (reemplazar el anterior)
-          this.productsSignal.update(products => 
-            products.map(p => p.id === id ? updatedProduct : p)
-          );
-          
-          // Si este producto es el seleccionado actualmente, actualizarlo también
-          if (this.productSignal()?.id === id) {
-            this.productSignal.set(updatedProduct);
-          }
-        },
-        error: (err) => {
-          this.loadingSignal.set(false);
-          this.errorSignal.set("Error actualizando producto");
-          console.error("Error actualizando  producto: ", err);
+    this.productService.updateProduct(id, newProduct).subscribe({
+      next: (updatedProduct) => {
+        this.loadingSignal.set(false);
+
+        // Actualizar el producto en el array local (reemplazar el anterior)
+        this.productsSignal.update(products =>
+          products.map(p => p.id === id ? updatedProduct : p)
+        );
+
+        // Si este producto es el seleccionado actualmente, actualizarlo también
+        if (this.productSignal()?.id === id) {
+          this.productSignal.set(updatedProduct);
         }
-      })
-    }
+      },
+      error: (err) => {
+        this.loadingSignal.set(false);
+        this.errorSignal.set("Error actualizando producto");
+        console.error("Error actualizando  producto: ", err);
+      }
+    })
+  }
 
 
 }
