@@ -39,7 +39,7 @@ export class Updateproduct implements OnInit {
     // Obtener el ID del producto de la ruta
     this.productId = Number(this.activatedRoute.snapshot.paramMap.get('id'));
 
-    // Cargar el producto del store (esto actualizará el signal y disparará el effect)
+    // Cargar el producto del store (esto actualizará)
     this.productStore.loadProductSelected(this.productId);
 
     this.initForm();

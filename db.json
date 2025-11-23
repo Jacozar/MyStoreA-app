@@ -83,27 +83,6 @@
       "price": 24.99,
       "stock": 55,
       "id": 17
-    },
-    {
-      "id": 18,
-      "name": "Fuente de Alimentación 750W",
-      "description": "PSU modular con certificación 80 Plus Gold.",
-      "price": 109.99,
-      "stock": 16
-    },
-    {
-      "name": "Tablet 10 pulgadas",
-      "description": "Tablet Android con 128GB de almacenamiento y stylus incluido.",
-      "price": 499.99,
-      "stock": 2,
-      "id": 19
-    },
-    {
-      "id": 20,
-      "name": "Impresora Multifunción",
-      "description": "Impresora a color con escáner y WiFi integrado.",
-      "price": 189.99,
-      "stock": 14
     }
   ]
 }
