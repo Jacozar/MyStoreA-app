@@ -115,7 +115,7 @@ export class ProductStore {
     this.loadingSignal.set(true);
     this.errorSignal.set(null);
 
-    const productSelectedInStore = this.productsSignal().filter(p => p.id === id);
+    const productSelectedInStore = this.productsSignal().find(p => p.id === id);
 
     if (productSelectedInStore) {
       this.productService.deleteProduct(id).subscribe({
@@ -156,7 +156,7 @@ export class ProductStore {
         this.loadingSignal.set(false);
 
         // Agregar el producto con su ID real al estado local CLAVE COMO LO HACE
-        this.productsSignal.update(products => [...products, createdProduct]);
+        this.productsSignal.update(products => [...products, createdProduct]); // Agrega al final del array mediante spread
       },
       // Caso de error: ocurrió un problema al crear el producto
       error: (err) => {
